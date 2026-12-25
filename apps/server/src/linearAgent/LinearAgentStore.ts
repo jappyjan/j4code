@@ -18,7 +18,7 @@ import * as SqlClient from "effect/sql/SqlClient";
 
 export interface PendingElicitation {
   readonly kind: "approval" | "input" | "gate" | "escalation" | "project" | "pipeline" | "disabled";
-  /** The D8 Code runtime request, for approvals and agent questions. */
+  /** The J4 Code runtime request, for approvals and agent questions. */
   readonly requestId?: string | undefined;
   readonly threadId?: string | undefined;
   readonly runId?: string | undefined;
@@ -211,7 +211,7 @@ const toRoute = (row: RouteSqlRow): LinearAgentTeamRoute =>
     mirrorLinkedThreads: row.mirror_linked_threads !== 0,
   }) as LinearAgentTeamRoute;
 
-/** D8 Code is creating a session on `issueId` for `threadId`: its `created` webhook adopts the thread. */
+/** J4 Code is creating a session on `issueId` for `threadId`: its `created` webhook adopts the thread. */
 export interface AttachIntent {
   readonly organizationId: string;
   readonly issueId: string;

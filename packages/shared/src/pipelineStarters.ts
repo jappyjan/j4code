@@ -9,7 +9,7 @@ import {
 /** A starter step has no runtime mode: each server seeds the one its owner configured. */
 type PipelineStarterStep = Omit<PipelineStep, "runtimeMode">;
 
-/** A pipeline shipped with T3 Code. Servers seed each one once; editors offer them as templates. */
+/** A pipeline shipped with J4 Code. Servers seed each one once; editors offer them as templates. */
 export interface PipelineStarter {
   /** Stable forever: seeding records it so a deleted starter never comes back on its own. */
   readonly key: string;
@@ -165,7 +165,7 @@ export const FEATURE_DELIVERY_PIPELINE: PipelineStarter = {
     // The previous list with "Opus 5.6" in its review prompt, as agents updated it by hand.
     "zg42tlwx5f",
     "wjb0zw042k",
-    // Lists whose merge prompt named the product, as J4 Code and D8 Code releases rebranded them.
+    // Lists whose merge prompt named the product, as J4 Code and J4 Code releases rebranded them.
     "s35n1zz99u",
     "145x4aewkn1",
     "xnz24owvks",

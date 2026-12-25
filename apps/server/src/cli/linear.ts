@@ -439,7 +439,7 @@ const withLinearServer = <A, E, R>(
       label: "t3 linear cli",
       missingServer: (baseDir) =>
         new LinearCliError({
-          detail: `No running T3 Code server uses ${baseDir}. Start it, then retry. The Linear agent runs inside the server.`,
+          detail: `No running J4 Code server uses ${baseDir}. Start it, then retry. The Linear agent runs inside the server.`,
         }),
       toError: toCliError,
       makeApi: makeLinearApi,
@@ -670,12 +670,12 @@ const routeStep = Effect.fn("cli.linear.routeStep")(function* (
       (route) => route.organizationId === install.organizationId && route.teamId === team.id,
     );
     const enabled = yield* askYesNo(
-      `Let D8 Code work on ${team.key} (${team.name})?`,
+      `Let J4 Code work on ${team.key} (${team.name})?`,
       existing?.enabled ?? false,
     );
     if (!enabled && existing === undefined) continue;
     const projectId = enabled
-      ? yield* askChoice("D8 Code project", [
+      ? yield* askChoice("J4 Code project", [
           { title: "From issue tracker binding", value: null },
           ...projects.map((p) => ({ title: p.title, value: p.id })),
         ])
